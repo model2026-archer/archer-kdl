@@ -1,0 +1,83 @@
+{
+  // Use IntelliSense to learn about possible Node.js debug attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run KDL Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "${workspaceFolder}/example",
+        "--extensionDevelopmentPath=${workspaceFolder}/vscode/kdl-extension"
+      ],
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/vscode/kdl-extension/dist/*.js",
+        "${workspaceFolder}/node_modules/@eclipse-glsp/**/*.js"
+      ],
+      "sourceMapPathOverrides": {
+        "webpack://vscode/(.+)": "${workspaceFolder}/vscode/kdl-extension/$1"
+      },
+      "env": {
+        "KDL_GLSP_SERVER_PORT": "55801"
+      }
+    },
+    // {
+    //   "name": "Launch GLSP Diagram Extension",
+    //   "type": "extensionHost",
+    //   "request": "launch",
+    //   "runtimeExecutable": "${execPath}",
+    //   "args": [
+    //     "${workspaceFolder}/workspace",
+    //     "--extensionDevelopmentPath=${workspaceFolder}/vscode/kdl-extension"
+    //   ],
+    //   "outFiles": [
+    //     "${workspaceFolder}/vscode/kdl-extension/dist/*.js",
+    //     "${workspaceFolder}/node_modules/@eclipse-glsp/**/*.js"
+    //   ],
+    //   "sourceMaps": true,
+    //   "sourceMapPathOverrides": {
+    //     "webpack://vscode/(.+)": "${workspaceFolder}/vscode/kdl-extension/$1"
+    //   },
+    //   "env": {
+    //     "KDL_GLSP_SERVER_PORT": "5801"
+    //   }
+    // },
+    // {
+    //   "name": "Run LSP Server Extension",
+    //   "type": "extensionHost",
+    //   "request": "launch",
+    //   "args": [
+    //     "${workspaceFolder}/example",
+    //     "--extensionDevelopmentPath=${workspaceFolder}/lsp-server"
+    //   ],
+    //   "sourceMaps": true,
+    //   "outFiles": [
+    //     "${workspaceFolder}/lsp-server/out/**/*.js"
+    //   ]
+    // },
+    {
+      "name": "Attach to Language Server",
+      "type": "node",
+      "port": 6009,
+      "request": "attach",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/vscode/kdl-extension/dist/**/*.js",
+        "${workspaceFolder}/vscode/kdl-node_modules/langium/**/*.js"
+      ]
+    }
+    
+  ],
+  "compounds": [
+    {
+      "name": "Launch and attach",
+      "configurations": ["Run KDL Extension", "Attach to Language Server"]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+/********************************************************************************
+ * Copyright (c) 2020 EclipseSource and others.
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License v. 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License v. 2.0 are satisfied: 
+ * -- GNU General Public License, version 2 with the GNU Classpath Exception
+ * which is available at https://www.gnu.org/software/classpath/license.html
+ * -- MIT License which is available at https://opensource.org/license/mit.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0 OR MIT
+ ********************************************************************************/
+
+
+ svg {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #bbb;
+}
+
+.sprotty-node {
+    fill: inherit;
+}
+
+.namespace {
+    fill: #feaaa2;
+}
+
+.namespace > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+.ingress{
+    fill: #FEE897;
+}
+
+p {
+  color: black;
+}
+
+.namespace .ingress > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+.pod {
+    fill: #BDE49C;
+}
+
+.pod-controller{
+    fill: #65D111;
+}
+
+.pod-controller .sprotty-label.heading {
+    font-size: 100%;
+}
+
+.pod .pod-controller > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+.pod-controller .sprotty-label.heading {
+    font-size: 60%;
+}
+
+
+.pod-cardinality{
+    fill: #65D111;
+}
+
+.pod-cardinality .sprotty-label.heading {
+    font-size: 100%;
+}
+
+.pod .pod-cardinality > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+.pod-cardinality .sprotty-label.heading {
+    font-size: 60%;
+}
+
+.pod-volume{
+    fill: #89C8ED;
+}
+
+.pod-volume .sprotty-label.heading {
+    font-size: 100%;
+}
+
+.pod .pod-volume > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+.pod-volume .sprotty-label.heading {
+    font-size: 60%;
+}
+
+.namespace .pod > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+
+.service{
+    fill: #FEE897;
+}
+
+.service .sprotty-label.heading {
+    font-size: 120%;
+}
+
+.service-type{
+    fill: #FEE897;
+}
+
+.service-type .sprotty-label.heading {
+    font-size: 100%;
+}
+
+.service .service-type > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+
+
+.namespace .service > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+}
+
+
+
+.container > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+    fill: #94D564;
+}
+
+/* .sprotty-label {
+    stroke-width: 0;
+    fill: #000;
+    font-weight: inherit;
+    text-align: inherit;
+    font-size: 100%;
+} */
+
+.sprotty-label.heading {
+    font-size: 100%;
+}
+
+.port > .sprotty-node {
+    stroke: black;
+    stroke-width: 0.5;
+    fill: #FEE897;
+}
+
+.port .sprotty-label.heading {
+    font-size: 60%;
+}
+
+.sprotty-edge{
+    fill: none;
+    stroke: black;
+    stroke-width: 1px;
+}
+
+.sprotty-edge .arrow {
+    fill: black;;
+}
+
+.label-edit input {
+    margin-top: -3px;
+    margin-left: -3px;
+}
+
+
+.sprotty-comp {
+    stroke: transparent;
+    fill: transparent;
+}

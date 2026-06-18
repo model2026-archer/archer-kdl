@@ -1,0 +1,25 @@
+{
+  "extends": "./configs/base.tsconfig.json",
+  "include": [],
+  "compilerOptions": {
+    "composite": true,
+    "allowJs": true
+  },
+  "references": [
+    {
+      "path": "./kdl-language"
+    },
+    {
+      "path": "./vscode/kdl-extension"
+    },
+    {
+      "path": "./vscode/kdl-webview"
+    },
+    {
+      "path": "packages/protocol"
+    },
+    {
+      "path": "packages/glsp-client"
+    },
+  ]
+}
