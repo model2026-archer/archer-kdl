@@ -139,10 +139,30 @@ For each project, the following modifications were applied one at a time. Each p
 - **FP**: Archer reports an inconsistency that was not introduced (e.g., default value differences like `Ingress.host = localhost`)
 - **FN**: An introduced inconsistency that Archer does not report (e.g., unsupported volume types)
 
+### Perturbation operations to diagnostic outcomes
+
+The checklist above is operation-oriented: one manual operation is a controlled edit such as deleting a Service, changing a selector, or editing `service.type`. The reported detection denominator is diagnostic-outcome-oriented: a single operation can expand to several expected diagnostics when it affects several comparable model facts, such as multiple service-to-pod-port links.
+
+The following table records the mapping used for the paper's detection results. `Expected outcomes` are the denominators used for recall; `Observed TP/FP/FN` are the diagnostic-level counts after comparing Archer diagnostics with those expected outcomes.
+
+| Project                  | Entity operation instances | Entity expected outcomes | Entity observed TP/FP/FN | Attribute operation instances | Attribute expected outcomes | Attribute observed TP/FP/FN | Link operation instances | Link expected outcomes | Link observed TP/FP/FN | Total expected outcomes |
+|--------------------------|----------------------------|--------------------------|---------------------------|-------------------------------|-----------------------------|------------------------------|--------------------------|------------------------|-------------------------|-------------------------|
+| model-serving-tensorflow | 14                         | 14                       | 12/0/2                    | 7                             | 7                           | 6/1/1                        | 3                        | 3                      | 3/0/0                   | 24                      |
+| cassandra                | 9                          | 9                        | 8/0/1                     | 7                             | 7                           | 6/0/1                        | 3                        | 3                      | 3/0/0                   | 19                      |
+| guestbook                | 8                          | 8                        | 8/0/0                     | 6                             | 6                           | 6/0/0                        | 3                        | 3                      | 3/0/0                   | 17                      |
+
+Interpretation notes:
+
+- Entity outcomes include add/remove perturbations for represented Pods, Services, Ingresses, and supported volume nodes that are applicable to the subject.
+- Attribute outcomes include represented `ingress.host`, `service.type`, `pod.controller`, and `pod.cardinality` mismatches that are applicable to the subject.
+- Link outcomes include service-selector and ingress-backend link perturbations that are applicable to the subject.
+- Storage-related perturbations for `persistentVolumeClaim` and `volumeMounts` remain expected FNs when they are in the authoring scope but outside current recovery/comparison support.
+- The ingress-host FP in `model-serving-tensorflow` comes from Archer's KDL ingress-node constructor defaulting an absent host to `localhost`; Kubernetes itself does not introduce that value.
+
 ### Known limitations
 
 - **Volumes**: Unsupported volume types (`persistentVolumeClaim`, `volumeMounts`) cannot be detected, causing systematic FN
-- **Ingress host defaults**: Recovery inserts `localhost` when host is absent or regex-based, which may produce FP
+- **Ingress host defaults**: Archer's KDL ingress-node constructor inserts `localhost` when host is absent; missing, wildcard, regex-like, and locally defaulted host states are not yet distinguished, which may produce FP
 - **Not automated**: Results depend on manual inspection of VS Code diagnostics against a running cluster
 
 ### Expected Results (Table 2)
