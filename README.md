@@ -151,7 +151,7 @@ The evaluation uses unmodified manifests from `kubernetes/examples` at commit `d
 | `cassandra` | `databases/cassandra/cassandra-service.yaml`, `databases/cassandra/cassandra-statefulset.yaml` |
 | `guestbook` | `web/guestbook/all-in-one/guestbook-all-in-one.yaml` |
 
-The artifact repository snapshot checked for this paper is commit `70ff4d7e7f2f39df60e9a4905064d4e749d546ef` on `2026-06-15 21:34:50 +0300`.
+The artifact repository snapshot checked for this paper is the `nier-2026-review` tag in this anonymized repository.
 
 ### Evaluation Environment
 
